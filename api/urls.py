@@ -1,11 +1,8 @@
 from django.urls import path, include
-from rest_framework.routers import DefaultRouter
-from .views import ProductViewSet
-
-router = DefaultRouter()
-
-router.register('products', ProductViewSet)
+from . import views
 
 urlpatterns = [
-    path('', include(router.urls))
+    path('products/', views.product_list_view, name='product-list'),
+    path('products/create/', views.product_create_view, name='product-create'),
+    path('products/<int:pk>/delete/', views.product_delete_view, name='product-delete'),
 ]
